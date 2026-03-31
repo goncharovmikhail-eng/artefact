@@ -1,0 +1,21 @@
+services:
+  artifact_storage:
+    image: nginx:stable-alpine
+    container_name: artifact_storage
+    restart: always
+    volumes:
+      - ./files:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - haproxy_artifact_net
+
+  docker_registry:
+    image: registry:2
+    container_name: docker_registry
+    restart: always
+    networks:
+      - haproxy_artifact_net
+
+networks:
+  haproxy_artifact_net:
+    external: true
